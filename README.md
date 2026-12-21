@@ -128,4 +128,4 @@ CharacterManager/
 ```
 
 ## Analisis Bagian D TP8 (Google Docs)
-[https://docs.google.com/document/d/1P2E1Vt90Tm4gVKWp6zVS8HTPDeWaj57T_hBUxTMtxhY/edit?usp=drive_link]
+[tp08](https://docs.google.com/document/d/1HUeWjLftskILc-ugDS0gc9JHdNEDlhJl/edit?usp=drive_link&ouid=112205440563882970961&rtpof=true&sd=true)
