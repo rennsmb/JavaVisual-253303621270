@@ -27,3 +27,105 @@ Nama: Louren kristin br brahmana
 NIM: 253303621270
 
 Analisis Bagian D (Google Docs): https://drive.google.com/file/d/1a5pzSZgiHmdTFMs5o29KIncLWAodGXss/view?usp=drivesdk
+
+
+
+
+
+# TP5 — Character Manager Sprint #2
+Pada sprint ini ditambahkan class CharacterManager yang mengelola koleksi Character memakai ArrayList, dengan penolakan nama duplikat lewat equals(), getAllCharacters() yang mengembalikan salinan (defensive copy), serta counter static untuk jumlah objek yang dibuat.
+
+## Fitur baru
+- equals() pada Character membandingkan nama, sehingga nama duplikat ditolak
+- totalCharacterCreated (static) menghitung jumlah objek Character yang dibuat
+- CharacterManager: addCharacter(), findByName(), removeCharacter(), getTotalCharacters(), getAllCharacters()
+- Mini-Challenge: getAverageLevel() (mengembalikan 0 jika list kosong) dan findByType()
+- Fitur mandiri: getTypeSummary()
+
+## Screenshot output (CRUD dan eksperimen reference)
+
+![alt text](image.png)
+
+Screenshot memperlihatkan nama duplikat ditolak, getAverageLevel() pada list kosong menghasilkan 0.0 tanpa error, serta eksperimen reference: asli == duplikatReferensi bernilai true, sedangkan menambah karakter ke salinan list tidak mengubah total di manager (manager tetap 2, salinan menjadi 3).
+
+## Fitur mandiri (Bagian C): getTypeSummary()
+getTypeSummary() merangkum jumlah karakter untuk setiap tipe (WARRIOR, MAGE, ARCHER, HEALER) dalam satu String, misalnya untuk ditampilkan di GUI pada sprint berikutnya. Method ini mengembalikan String, bukan characterList atau salinannya, karena String tidak dapat diubah dari luar. Pemanggil hanya menerima hasil hitungan dan tidak pernah memegang reference ke list internal, sehingga Encapsulation terjaga dan perubahan data hanya bisa lewat addCharacter() dan removeCharacter(). Method memakai CharacterType.values(), sehingga jika kelak ditambah tipe baru seperti NECROMANCER, method ini otomatis ikut menghitungnya tanpa perlu diubah.
+
+## 📁 Struktur Folder Proyek (Sprint 2 - AP5 / TP5)
+```text
+CharacterManager/
+│
+├── src/
+│   ├── com/
+│   │   └── unpri/
+│   │       └── charactermanager/
+│   │           └── model/
+│   │               ├── Character.java
+│   │               ├── CharacterManager.java
+│   │               └── CharacterType.java
+│   │
+│   └── Main.java
+│
+├── .png
+├── output.png
+└── README.md
+```
+
+## Analisis Bagian D TP5 (Google Docs)
+https://drive.google.com/file/d/1lgrbDsuZ1SNDt5Mzoey_uO7kUBmcxiTZ/view?usp=drivesdk
+
+
+
+
+
+# TP8 — Character Manager Sprint #3
+Pada sprint ini aplikasi berpindah dari console ke GUI. Ditambahkan class MainWindow (package view, extends JFrame) yang menampilkan daftar karakter secara dinamis lewat loop, ditambah statistik "Rata-rata Level" di bawah daftar. Main.java menjalankan jendela lewat SwingUtilities.invokeLater().
+
+## Screenshot MainWindow
+Sebelum data diubah (Gandalf level 7, rata-rata level 4.20):
+
+![sebelum](image-1.png)
+
+Sesudah data diubah (Gandalf level 10, rata-rata level 4.80):
+
+![sesudah](image-2.png)
+
+
+Kedua screenshot memuat 5 karakter dan membuktikan bahwa statistik ikut berubah saat data diubah.
+
+## Aliran data: Main → CharacterManager → MainWindow
+Main.java membuat CharacterManager dan mengisinya dengan lima karakter (Model). Data diambil lewat manager.getAllCharacters(), yang mengembalikan salinan list, lalu diteruskan ke constructor MainWindow. MainWindow (View) hanya menerima list itu, membuat satu JLabel untuk setiap karakter lewat loop, dan menampilkan rata-rata level, tanpa mengetahui cara data disimpan. Dalam MVC, Main untuk sementara berperan sebagai penghubung (pengganti Controller yang dibangun pada pertemuan berikutnya): Model tidak mengenal View, dan View tidak mengubah data Model.
+
+## Karakter baru
+| Karakter | Tipe | Level | Alasan pemilihan |
+| :--- | :--- | :--- | :--- |
+| **Elara** | HEALER | 2 | Melengkapi empat tipe karakter (sebelumnya belum ada HEALER) dan level rendah agar datanya bervariasi |
+| **Gandalf** | MAGE | 7, lalu diubah menjadi 10 | Level tinggi sehingga pengaruhnya pada rata-rata level terlihat jelas saat data diubah |
+
+## Struktur folder
+```text
+CharacterManager/
+│
+├── src/
+│   └── com/
+│       └── unpri/
+│           └── charactermanager/
+│               ├── model/
+│               │   ├── Character.java
+│               │   ├── CharacterManager.java
+│               │   └── CharacterType.java
+│               │
+│               ├── view/
+│               │   └── MainWindow.java
+│               │
+│               └── Main.java
+│
+├── output-tp5.png
+├── output.png
+├── tp8-sebelum.png
+├── tp8-sesudah.png
+└── README.md
+```
+
+## Analisis Bagian D TP8 (Google Docs)
+[tp08](https://docs.google.com/document/d/1HUeWjLftskILc-ugDS0gc9JHdNEDlhJl/edit?usp=drive_link&ouid=112205440563882970961&rtpof=true&sd=true)
